@@ -1,0 +1,146 @@
+---
+layout: default
+title: Chung Wan Kei — Data Science Portfolio
+---
+
+# Chung Wan Kei (Viki)
+
+**MSc in Data Science · University of Macau**
+
+Data quality and customer analytics. I take messy transaction-level files, make the
+cleaning decisions explicit and auditable, and turn them into a number a decision-maker
+can act on.
+
+---
+
+## About me
+
+I am a Master's student in Data Science at the University of Macau. My work sits between
+**data quality engineering and marketing analytics**: I look for problems where the raw
+file is messy, where the obvious cleaning step would quietly destroy information, and
+where the useful output is not a model but a defensible number. Before my MSc I studied
+Business at Macau University of Science and Technology, so I tend to ask what a result
+would change before asking how to compute it.
+
+This site is deliberately small. Every project below links to a repository containing the
+code, the pinned dependencies and the exact commands needed to rebuild every figure from
+the raw data. A result I cannot reproduce is not a result I will show.
+
+## Technical skills
+
+| Area | What I use |
+|---|---|
+| Data wrangling | Python (pandas, NumPy), audit-then-clean pipelines, CSV / Excel / JSON ingestion, API and web data collection |
+| Analysis | Descriptive statistics, RFM and cohort segmentation, concentration curves, survival analysis (Kaplan-Meier, log-rank), data-quality and rule-based validation |
+| Visualisation | Matplotlib, chart design for non-technical readers, data storytelling |
+| Reproducibility | Git and GitHub, virtual environments, pinned `requirements.txt`, scripted end-to-end pipelines |
+| Also | SQL, Jupyter, foundational machine learning (scikit-learn) |
+
+---
+
+## Project showcase
+
+### Semester Project — Rainstorm recovery of E. coli at six Hong Kong beaches
+
+**Status:** Completed · Team 02, CISC7204 Data Science and Data Visualization (2026-1)
+
+**Research question.** When heavy rain ends, the next usable water sample may still be
+days away. How long does a monitored Hong Kong beach take to record an *E. coli* value
+close to its own pre-storm level?
+
+**What the team did.** We audited **7,874** EPD samples across 43 beaches, then restricted
+the analysis to **1,157** samples at six beaches with a documented rainfall-station
+mapping. Storm events were defined on daily rainfall, and **233 candidate storm-beach
+pairs were scored** (174 recovered, 59 censored). Recovery curves were estimated with
+Kaplan-Meier and compared across beaches with a log-rank test.
+
+**What I contributed.** Team reporter and quality reviewer. I integrated the written
+narrative, owned the *context*, *project purpose* and *limitations* sections, and ran the
+checks on layout, file names and page limits across the report, the deck and the archive.
+In the first meeting I also raised how a fixed threshold would behave at beaches with
+different normal levels — which is why the analysis uses a **beach-specific pre-event
+baseline** rather than one shared cut-off.
+
+![Kaplan-Meier recovery curves for the six study beaches](team02_km.png)
+
+*Estimated share of events still unrecovered, by days since storm end. A dot marks the day
+the unrecovered share first drops to 50% or below.*
+
+**Finding — the range is defensible, the ranking is not.** Kaplan-Meier medians fall
+between **7 and 12 days**. But the multi-beach log-rank test gives **p = 0.93**, and the
+longest estimated median moves under different specifications. So the honest headline is
+"7 to 12 days, with a weekly-sampling limitation", not a leaderboard of beaches. Keeping
+the observed quantity (days to the first qualifying sample) separate from the uncertainty
+of the inference is what makes the claim proportionate.
+
+**Data and code:** [github.com/IOIIAN/cisc7204-team02-beach-water-quality](https://github.com/IOIIAN/cisc7204-team02-beach-water-quality)
+— team repository with the cleaned data manifest, notebooks, figures and the report build.
+
+---
+
+### Online Retail — Customer Concentration and RFM Segmentation
+
+**Status:** Completed
+
+**Research question.** A UK-based online giftware retailer has one year of
+transaction-level sales data but no segmentation of its roughly 4,300 identified
+customers. How concentrated is revenue across those customers, and can RFM segmentation
+turn that concentration into an actionable retention priority?
+
+**What I did.** I audited 541,909 raw rows before cleaning anything: missing customer
+IDs, cancellations, non-positive quantities and prices, and duplicate rows are all
+*reported* rather than silently dropped, so each cleaning decision is explicit. I then
+built a clean completed-sales view (19,960 invoices, £10,666,685), ranked customers by
+spend to measure concentration, and scored every customer on Recency, Frequency and
+Monetary value in quintiles to produce five actionable segments. Every number quoted
+below is regenerated by the script into a metrics file rather than typed by hand.
+
+![Revenue concentration across customers](customer_pareto.png)
+
+*The concentration curve. The dashed line is perfect equality; the further the blue curve
+bends above it, the more revenue sits with the biggest spenders.*
+
+**Finding 1 — revenue is highly concentrated.** The top 10% of customers generate
+**61.4%** of revenue, the top 20% generate **74.6%**, and the top 30% generate **82.8%**.
+Measured against perfect equality, the first decile carries nearly three times the revenue
+of the next three deciles combined. Interestingly, the real curve is *milder* than the
+textbook 80/20 rule would predict — worth knowing before sizing a VIP programme on the
+assumption that the top fifth of customers carry 80% of revenue.
+
+![RFM segments: share of customers versus share of revenue](rfm_segments.png)
+
+*RFM segments, ranked from best to worst. The left panel is how many customers are in
+each segment; the right panel is how much revenue they carry.*
+
+**Finding 2 — the concentration hides two different problems.** The 947 Champions are
+21.8% of customers but **64.5%** of revenue, with a median of 11 days since their last
+order: they need protecting. Meanwhile the **709 "At risk" customers are worth more in
+total (£1.10M, 12.3% of revenue) than the entire 504-customer "Loyal" segment (£0.94M,
+10.5%)**, even though they order half as often and have not purchased for a median of 130
+days. They need winning back. The 1,026 Hibernating customers are 23.7% of the base but
+only 2.8% of revenue — the worst place to spend retention budget.
+
+**Limitation.** **24.93% of rows carry no customer ID and account for 16.46% of clean
+revenue** (£1,755,277) that cannot be attributed to any customer at all. The segmentation
+therefore covers only 83.5% of revenue, and every customer-level percentage above
+describes that identifiable base rather than the business as a whole.
+
+**Code and full write-up:**
+[github.com/vivicky210/data-science-project](https://github.com/vivicky210/data-science-project)
+— includes the audit-first analysis script, a one-command data download script, pinned
+dependencies, four visualisations and the complete README.
+
+---
+
+## What I am working on next
+
+A second project on retail and visitor-flow data for Macao, and a short "how I work"
+section documenting my approach to auditing a dataset before trusting it.
+
+*Dataset credit (Online Retail): Chen, D. (2015). Online Retail [Dataset]. UCI Machine
+Learning Repository. <https://doi.org/10.24432/C5BW33> — licensed CC BY 4.0. The raw file
+is not redistributed; the repository fetches it on demand.*
+
+*Dataset credit (Semester Project): Hong Kong Environmental Protection Department beach
+water quality and Hong Kong Observatory daily rainfall records, used by Team 02 for course
+work only.*
