@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Chung Wan Kei — Data Science Portfolio
+title: Zhong Wanqi — Data Science Portfolio
 ---
 
-# Chung Wan Kei (Viki)
+# Zhong Wanqi (Viki)
 
 **MSc in Data Science · University of Macau**
 
@@ -126,7 +126,7 @@ therefore covers only 83.5% of revenue, and every customer-level percentage abov
 describes that identifiable base rather than the business as a whole.
 
 **Code and full write-up:**
-[github.com/vivicky210/data-science-project](https://github.com/vivicky210/data-science-project)
+[github.com/kikivivi210-bot/data-science-project](https://github.com/kikivivi210-bot/data-science-project)
 — includes the audit-first analysis script, a one-command data download script, pinned
 dependencies, four visualisations and the complete README.
 
